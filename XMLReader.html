@@ -38,111 +38,129 @@ var ipsCompactMode = !!ipsXmlContextFile || !!ipsRkdContextFile || ipsCompactFie
  data-elma-compact="<%= ipsCompactMode ? '1' : '0' %>"
  data-elma-objectid="<%= Context.data.objectid == null ? '' : Context.data.objectid %>">
 <style>
+/* =========== ЭНЕРГОСТАР: зелёный #006666 — кликабельное и норма, красный #FF3333 — тревога, жёлтый #FFCC00 — внимание. Без синего, без теней, радиус 4px, Exo 2 =========== */
+@import url("https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap");
 /* ---------- base ---------- */
-#ips-xml-widget{display:block;box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0;font:13px/1.45 Arial,sans-serif;color:#273443;background:#fff;border:1px solid #d8e0ea;border-radius:9px;overflow:hidden;min-height:540px}
+#ips-xml-widget{--es-ink:#111111;--es-muted:#5f6b6b;--es-caption:#7a8585;--es-line:#e3e7e7;--es-bg:#f4f6f6;--es-green:#006666;--es-green-d:#004d4d;--es-green-l:#e6f0f0;--es-red:#ff3333;--es-yellow:#ffcc00;--es-radius:4px;
+ display:block;box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0;font:13px/1.45 "Exo 2",Arial,Helvetica,sans-serif;color:var(--es-ink);background:#fff;border:1px solid var(--es-line);border-radius:var(--es-radius);overflow:hidden;min-height:540px}
 #ips-xml-widget *{box-sizing:border-box}
-#ips-xml-widget button,#ips-xml-widget input,#ips-xml-widget textarea{font:inherit}
-#ips-xml-widget button{cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:5px;padding:6px 10px}
-#ips-xml-widget button:hover{background:#eff6ff}
-#ips-xml-widget button.active{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8}
-#ips-xml-widget button:disabled,#ips-xml-widget .ix-file.ix-disabled{opacity:.55;cursor:not-allowed}
-#ips-xml-widget button:disabled:hover{background:#fff}
+#ips-xml-widget button,#ips-xml-widget input,#ips-xml-widget textarea{font-family:inherit;font-size:inherit}
+#ips-xml-widget button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;cursor:pointer;border:1px solid var(--es-green);background:#fff;color:var(--es-green);border-radius:var(--es-radius);padding:0 12px;
+ font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+#ips-xml-widget button:hover{background:var(--es-green);color:#fff}
+#ips-xml-widget button.active{background:var(--es-green);border-color:var(--es-green);color:#fff}
+#ips-xml-widget button:disabled,#ips-xml-widget .ix-file.ix-disabled{opacity:1;cursor:not-allowed;border-color:var(--es-line);background:var(--es-bg);color:var(--es-caption)}
+#ips-xml-widget button:disabled:hover{background:var(--es-bg);color:var(--es-caption)}
 #ips-xml-widget .ix-hidden{display:none!important}
-#ips-xml-widget .ix-muted{color:#64748b}
-#ips-xml-widget .ix-empty{padding:24px;color:#64748b}
+#ips-xml-widget .ix-muted{color:var(--es-caption)}
+#ips-xml-widget .ix-empty{padding:24px;color:var(--es-caption)}
+#ips-xml-widget input[type=checkbox]{accent-color:var(--es-green);width:16px;height:16px;margin:0;cursor:pointer}
 
 /* ---------- toolbar / tabs ---------- */
-#ips-xml-widget .ix-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:10px;border-bottom:1px solid #dce4ed;background:#f8fafc;min-width:0}
-#ips-xml-widget .ix-file{display:inline-block;cursor:pointer;background:#2563eb;color:#fff;border-radius:5px;padding:7px 11px}
+#ips-xml-widget .ix-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--es-line);background:#fff;min-width:0}
+#ips-xml-widget .ix-file{display:inline-flex;align-items:center;height:32px;cursor:pointer;background:var(--es-green);border:1px solid var(--es-green);color:#fff;border-radius:var(--es-radius);padding:0 12px;
+ font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;transition:background-color .15s ease}
+#ips-xml-widget .ix-file:hover{background:var(--es-green-d)}
 #ips-xml-widget .ix-file input{display:none}
-#ips-xml-widget .ix-file.ix-disabled{pointer-events:none;background:#94a3b8}
-#ips-xml-widget .ix-search{min-width:130px;flex:1;padding:7px 9px;border:1px solid #cbd5e1;border-radius:5px}
-#ips-xml-widget .ix-group-toggle{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;user-select:none}
+#ips-xml-widget .ix-file.ix-disabled{pointer-events:none}
+#ips-xml-widget .ix-search{min-width:130px;flex:1;height:32px;padding:5px 10px;border:1px solid var(--es-line);border-radius:var(--es-radius);color:var(--es-ink);background:#fff;outline:none}
+#ips-xml-widget .ix-search:focus{border-color:var(--es-green)}
+#ips-xml-widget .ix-search::placeholder{color:var(--es-caption)}
+#ips-xml-widget .ix-group-toggle{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;user-select:none;color:var(--es-ink)}
 /* file switch (Состав / РКД): segmented buttons */
-#ips-xml-widget .ix-sources{display:inline-flex;flex:none}
-#ips-xml-widget .ix-sources button{border-radius:0;margin-left:-1px;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
-#ips-xml-widget .ix-sources button:first-child{border-radius:5px 0 0 5px;margin-left:0}
-#ips-xml-widget .ix-sources button:last-child{border-radius:0 5px 5px 0}
+#ips-xml-widget .ix-sources{display:inline-flex;flex:none;border:1px solid var(--es-green);border-radius:var(--es-radius);overflow:hidden}
+#ips-xml-widget .ix-sources button{border:0;border-radius:0;margin-left:0;height:30px;padding:0 18px;font-size:12px;font-weight:700;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+#ips-xml-widget .ix-sources button+button{border-left:1px solid var(--es-green)}
+#ips-xml-widget .ix-sources button:first-child,#ips-xml-widget .ix-sources button:last-child{border-radius:0}
 #ips-xml-widget .ix-sources button.active{position:relative;z-index:1;font-weight:700}
-#ips-xml-widget .ix-tabs{display:flex;gap:4px;padding:7px 10px;border-bottom:1px solid #dce4ed}
+#ips-xml-widget .ix-tabs{display:flex;gap:0;padding:0 12px;border-bottom:1px solid var(--es-line);background:#fff}
+#ips-xml-widget .ix-tabs button{height:38px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--es-muted);padding:0 14px}
+#ips-xml-widget .ix-tabs button:hover{background:transparent;color:var(--es-green)}
+#ips-xml-widget .ix-tabs button.active{background:transparent;color:var(--es-green);border-bottom-color:var(--es-green)}
 
 /* ---------- summary ---------- */
-#ips-xml-widget .ix-summary{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:8px 10px;background:#fff;border-bottom:1px solid #dce4ed}
+#ips-xml-widget .ix-summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--es-line)}
 #ips-xml-widget .ix-summary:empty{display:none}
-#ips-xml-widget .ix-stat{display:inline-flex;gap:5px;align-items:center;padding:3px 8px;border-radius:5px;background:#f1f5f9;color:#475569;font-size:12px}
-#ips-xml-widget .ix-stat strong{font-weight:700;color:#0f172a}
-#ips-xml-widget .ix-stat.ix-stat-nested{background:#e0f2fe;color:#075985}
+#ips-xml-widget .ix-stat{display:inline-flex;gap:6px;align-items:center;height:24px;padding:0 8px;border-radius:var(--es-radius);background:var(--es-bg);border:1px solid var(--es-line);color:var(--es-muted);font-size:11px;letter-spacing:.03em}
+#ips-xml-widget .ix-stat strong{font-weight:700;color:var(--es-ink)}
+#ips-xml-widget .ix-stat.ix-stat-nested{background:var(--es-green-l);border-color:var(--es-green-l);color:var(--es-green)}
+#ips-xml-widget .ix-stat.ix-stat-nested strong{color:var(--es-green)}
 
 /* ---------- layout ---------- */
 #ips-xml-widget .ix-layout{display:grid;grid-template-columns:var(--ix-left-w,56%) 7px minmax(0,1fr);height:590px;min-height:350px}
 #ips-xml-widget .ix-left{position:relative;overflow:auto;min-width:0;outline:none}
 /* draggable splitter between tree and attributes */
-#ips-xml-widget .ix-splitter{position:relative;cursor:col-resize;background:#f1f5f9;border-left:1px solid #cbd5e1;border-right:1px solid #e2e8f0;touch-action:none;outline:none}
-#ips-xml-widget .ix-splitter::after{content:'';position:absolute;left:1px;top:50%;width:3px;height:28px;margin-top:-14px;border-left:1px dotted #94a3b8;border-right:1px dotted #94a3b8}
-#ips-xml-widget .ix-splitter:hover,#ips-xml-widget .ix-splitter:focus-visible,#ips-xml-widget.ix-resizing .ix-splitter{background:#bfdbfe}
+#ips-xml-widget .ix-splitter{position:relative;cursor:col-resize;background:var(--es-bg);border-left:1px solid var(--es-line);border-right:1px solid var(--es-line);touch-action:none;outline:none}
+#ips-xml-widget .ix-splitter::after{content:'';position:absolute;left:1px;top:50%;width:3px;height:28px;margin-top:-14px;border-left:1px dotted var(--es-caption);border-right:1px dotted var(--es-caption)}
+#ips-xml-widget .ix-splitter:hover,#ips-xml-widget .ix-splitter:focus-visible,#ips-xml-widget.ix-resizing .ix-splitter{background:var(--es-green-l)}
+#ips-xml-widget .ix-splitter:hover::after,#ips-xml-widget.ix-resizing .ix-splitter::after{border-color:var(--es-green)}
 #ips-xml-widget.ix-resizing,#ips-xml-widget.ix-resizing *{cursor:col-resize!important;user-select:none!important}
 /* attributes panel hidden */
 #ips-xml-widget.ix-no-attrs .ix-layout{grid-template-columns:minmax(0,1fr)}
 #ips-xml-widget.ix-no-attrs .ix-right,#ips-xml-widget.ix-no-attrs .ix-splitter{display:none}
-#ips-xml-widget .ix-left:focus-visible{box-shadow:inset 0 0 0 2px #93c5fd}
+#ips-xml-widget .ix-left:focus-visible{outline:2px solid var(--es-green);outline-offset:-2px}
 #ips-xml-widget .ix-right{overflow:auto}
-#ips-xml-widget .ix-heading{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;height:36px;padding:0 12px;background:#f1f5f9;border-bottom:1px solid #dce4ed;font-weight:bold}
-#ips-xml-widget .ix-heading button{padding:1px 7px;font-weight:normal}
-#ips-xml-widget .ix-heading>span:first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ips-xml-widget .ix-heading{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;height:36px;padding:0 12px;background:var(--es-bg);border-bottom:1px solid var(--es-line);
+ font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--es-muted)}
+#ips-xml-widget .ix-heading button{height:24px;padding:0 8px;font-weight:600}
+#ips-xml-widget .ix-heading>span:first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--es-ink)}
 #ips-xml-widget .ix-heading button{flex:none}
 
 /* ---------- tree rows (fixed height => virtual scrolling) ---------- */
 #ips-xml-widget [data-part=tree]{position:relative}
 #ips-xml-widget .ix-node{display:flex;align-items:center;gap:6px;height:26px;padding:0 8px 0 0;white-space:nowrap;cursor:pointer;user-select:none;border-left:3px solid transparent}
-#ips-xml-widget .ix-node:hover{background:#f1f5f9}
-#ips-xml-widget .ix-node.selected{background:#dbeafe;color:#1d4ed8}
+#ips-xml-widget .ix-node:hover{background:var(--es-bg)}
+#ips-xml-widget .ix-node.selected{background:var(--es-green-l);color:var(--es-green);border-left-color:var(--es-green)}
 #ips-xml-widget .ix-node.ix-group{font-weight:700}
-#ips-xml-widget .ix-node.ix-group-order{color:#075985}
-#ips-xml-widget .ix-node.ix-order-root{border-left-color:#64748b;background:#f8fafc;font-weight:600}
-#ips-xml-widget .ix-node.ix-order-nested{border-left-color:#0284c7;background:#f0f9ff;font-weight:600}
-#ips-xml-widget .ix-node.ix-order-root:hover,#ips-xml-widget .ix-node.ix-order-nested:hover{background:#e0f2fe}
-#ips-xml-widget .ix-node.ix-order-root.selected,#ips-xml-widget .ix-node.ix-order-nested.selected{background:#bfdbfe;color:#1d4ed8}
+#ips-xml-widget .ix-node.ix-group-order{color:var(--es-green)}
+#ips-xml-widget .ix-node.ix-order-root{border-left-color:var(--es-ink);background:var(--es-bg);font-weight:600}
+#ips-xml-widget .ix-node.ix-order-nested{border-left-color:var(--es-green);background:#f2f7f7;font-weight:600}
+#ips-xml-widget .ix-node.ix-order-root:hover,#ips-xml-widget .ix-node.ix-order-nested:hover{background:var(--es-green-l)}
+#ips-xml-widget .ix-node.ix-order-root.selected,#ips-xml-widget .ix-node.ix-order-nested.selected{background:#cce0e0;color:var(--es-green)}
 /* expander: one fixed box for every row, even leaves, so columns line up */
-#ips-xml-widget .ix-exp{display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;border:1px solid transparent;border-radius:3px;font:700 12px/1 Arial,sans-serif;color:#475569}
-#ips-xml-widget .ix-exp.has{border-color:#a8b5c5;background:#fff}
-#ips-xml-widget .ix-exp.has:hover{border-color:#2563eb;color:#2563eb}
+#ips-xml-widget .ix-exp{display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;border:1px solid transparent;border-radius:var(--es-radius);font:700 12px/1 "Exo 2",Arial,sans-serif;color:var(--es-green)}
+#ips-xml-widget .ix-exp.has{border-color:var(--es-green);background:#fff}
+#ips-xml-widget .ix-exp.has:hover{background:var(--es-green);color:#fff}
 /* icon: one fixed box; image or fallback badge always fills exactly 18x18 */
-#ips-xml-widget .ix-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;overflow:hidden;border-radius:3px}
+#ips-xml-widget .ix-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;overflow:hidden;border-radius:var(--es-radius)}
 #ips-xml-widget .ix-ico img{display:block;width:100%;height:100%;object-fit:contain}
-#ips-xml-widget .ix-ico-badge{color:#fff;font:700 9px/18px Arial,sans-serif;letter-spacing:-.2px;text-align:center}
+#ips-xml-widget .ix-ico-badge{color:#fff;font:700 9px/18px "Exo 2",Arial,sans-serif;letter-spacing:-.2px;text-align:center}
 #ips-xml-widget .ix-label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-#ips-xml-widget .ix-label mark{background:#fde68a;color:inherit;border-radius:2px;padding:0 1px}
-#ips-xml-widget .ix-count{flex:none;color:#64748b;font-size:11px;font-weight:normal}
-#ips-xml-widget .ix-tag{color:#7c3aed}
+#ips-xml-widget .ix-label mark{background:var(--es-yellow);color:var(--es-ink);border-radius:2px;padding:0 1px}
+#ips-xml-widget .ix-count{flex:none;color:var(--es-caption);font-size:11px;font-weight:normal}
+#ips-xml-widget .ix-tag{color:var(--es-green)}
 
 /* ---------- details ---------- */
-#ips-xml-widget .ix-detail-head{padding:10px 12px;border-bottom:1px solid #e2e8f0;font-weight:bold;overflow-wrap:anywhere}
-#ips-xml-widget .ix-path{padding:8px 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0;color:#475569;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
-#ips-xml-widget .ix-order-note{padding:6px 12px;border-bottom:1px solid #e2e8f0;color:#075985;background:#f0f9ff;font-size:12px}
+#ips-xml-widget .ix-detail-head{padding:10px 12px;border-bottom:1px solid var(--es-line);font-size:14px;font-weight:700;overflow-wrap:anywhere}
+#ips-xml-widget .ix-path{padding:8px 12px;background:var(--es-bg);border-bottom:1px solid var(--es-line);color:var(--es-muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+#ips-xml-widget .ix-order-note{padding:6px 12px;border-bottom:1px solid var(--es-line);border-left:3px solid var(--es-green);color:var(--es-green);background:var(--es-green-l);font-size:12px}
 #ips-xml-widget .ix-attrs{width:100%;border-collapse:collapse;table-layout:fixed}
-#ips-xml-widget .ix-attrs th,#ips-xml-widget .ix-attrs td{padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;overflow-wrap:anywhere}
-#ips-xml-widget .ix-attrs th{width:47%;font-weight:normal;color:#526174;background:#fafcff}
-#ips-xml-widget .ix-attrs tr:hover td,#ips-xml-widget .ix-attrs tr:hover th{background:#eff6ff}
+#ips-xml-widget .ix-attrs th,#ips-xml-widget .ix-attrs td{padding:6px 10px;border-bottom:1px solid var(--es-line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+#ips-xml-widget .ix-attrs th{width:47%;font-weight:600;color:var(--es-muted);background:#fafbfb}
+#ips-xml-widget .ix-attrs tr:hover td,#ips-xml-widget .ix-attrs tr:hover th{background:var(--es-green-l)}
 
 /* ---------- source editor / settings / status ---------- */
-#ips-xml-widget .ix-editor{display:none;padding:10px;height:590px}
-#ips-xml-widget textarea{width:100%;height:calc(100% - 42px);resize:vertical;min-height:280px;border:1px solid #cbd5e1;border-radius:5px;padding:10px;font:12px/1.5 Consolas,monospace;white-space:pre;tab-size:2}
-#ips-xml-widget textarea:read-only{background:#f8fafc}
-#ips-xml-widget .ix-settings{display:none;padding:12px;border-bottom:1px solid #e2e8f0;background:#f8fafc}
+#ips-xml-widget .ix-editor{display:none;padding:12px;height:590px}
+#ips-xml-widget .ix-editor button{margin-right:4px}
+#ips-xml-widget textarea{width:100%;height:calc(100% - 42px);resize:vertical;min-height:280px;border:1px solid var(--es-line);border-radius:var(--es-radius);padding:10px;font:12px/1.5 Consolas,"Courier New",monospace;color:var(--es-ink);white-space:pre;tab-size:2;outline:none}
+#ips-xml-widget textarea:focus{border-color:var(--es-green)}
+#ips-xml-widget textarea:read-only{background:var(--es-bg)}
+#ips-xml-widget .ix-settings{display:none;padding:12px;border-bottom:1px solid var(--es-line);border-left:3px solid var(--es-green);background:#fff}
 #ips-xml-widget .ix-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #ips-xml-widget .ix-setting{display:flex;align-items:center;gap:6px}
-#ips-xml-widget .ix-setting label{min-width:45px}
-#ips-xml-widget .ix-setting input{width:100%;min-width:0;padding:5px;border:1px solid #cbd5e1;border-radius:4px}
-#ips-xml-widget .ix-status{border-top:1px solid #dce4ed;padding:7px 12px;background:#f8fafc;color:#64748b;font-size:12px}
-#ips-xml-widget .ix-status.ix-error{color:#b91c1c}
+#ips-xml-widget .ix-setting label{min-width:45px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--es-caption)}
+#ips-xml-widget .ix-setting input{width:100%;min-width:0;height:30px;padding:4px 8px;border:1px solid var(--es-line);border-radius:var(--es-radius);outline:none}
+#ips-xml-widget .ix-setting input:focus{border-color:var(--es-green)}
+#ips-xml-widget .ix-status{border-top:1px solid var(--es-line);padding:7px 12px;background:var(--es-bg);color:var(--es-caption);font-size:12px}
+#ips-xml-widget .ix-status.ix-error{color:var(--es-red);background:#fff5f5;border-top-color:var(--es-red);font-weight:600}
 
 /* ---------- loading ---------- */
-#ips-xml-widget .ix-loading{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #bfdbfe;background:#eff6ff;color:#1e40af;font-size:13px}
+#ips-xml-widget .ix-loading{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--es-line);border-left:3px solid var(--es-green);background:#fff;color:var(--es-ink);font-size:13px}
 #ips-xml-widget .ix-loading-text{flex:1;min-width:0;font-weight:600}
-#ips-xml-widget .ix-loading-text small{display:block;font-size:11px;color:#475569;font-weight:400;margin-top:2px}
-#ips-xml-widget .ix-spinner{flex:none;width:22px;height:22px;border:3px solid #bfdbfe;border-top-color:#2563eb;border-radius:50%;animation:ix-spin .8s linear infinite}
+#ips-xml-widget .ix-loading-text small{display:block;font-size:11px;color:var(--es-caption);font-weight:400;margin-top:2px}
+#ips-xml-widget .ix-spinner{flex:none;width:20px;height:20px;border:2px solid var(--es-line);border-top-color:var(--es-green);border-radius:50%;animation:ix-spin .8s linear infinite}
 @keyframes ix-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#ips-xml-widget .ix-spinner{animation:none;border-color:#2563eb}}
+@media(prefers-reduced-motion:reduce){#ips-xml-widget .ix-spinner{animation-duration:2s}}
 
 /* ---------- amount column (compact only) ---------- */
 #ips-xml-widget .ix-amount,#ips-xml-widget .ix-amount-head,#ips-xml-widget .ix-measure,#ips-xml-widget .ix-measure-head{display:none}
@@ -150,7 +168,7 @@ var ipsCompactMode = !!ipsXmlContextFile || !!ipsRkdContextFile || ipsCompactFie
 /* ---------- compact context view: search + grouped tree with Amount column ---------- */
 #ips-xml-widget.ix-compact{display:flex;flex-direction:column;width:100%!important;max-width:none!important;min-width:0;min-height:0;height:clamp(380px,68vh,900px);align-self:stretch;justify-self:stretch}
 #ips-xml-widget.ix-compact .ix-loading{flex:none}
-#ips-xml-widget.ix-compact .ix-toolbar{padding:8px}
+#ips-xml-widget.ix-compact .ix-toolbar{padding:8px 10px}
 #ips-xml-widget.ix-compact .ix-toolbar > :not(.ix-search):not([data-act=expand]):not([data-act=collapse]):not([data-act=toggle-attrs]):not(.ix-group-toggle):not(.ix-sources){display:none!important}
 #ips-xml-widget.ix-compact .ix-toolbar button{flex:0 0 auto;white-space:nowrap}
 #ips-xml-widget.ix-compact .ix-search{min-width:110px;width:100%;flex:1}
@@ -163,14 +181,14 @@ var ipsCompactMode = !!ipsXmlContextFile || !!ipsRkdContextFile || ipsCompactFie
 #ips-xml-widget.ix-compact .ix-amount-head{display:block;flex:0 0 96px;text-align:right;padding-right:10px}
 /* unit column (MeasureName): shown only when at least one node of the file has it */
 #ips-xml-widget.ix-compact.ix-has-measure .ix-measure-head{display:block;flex:0 0 90px;padding-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#ips-xml-widget.ix-compact.ix-has-measure .ix-measure{display:block;align-self:stretch;flex:0 0 90px;max-width:90px;padding:0 6px 0 8px;line-height:26px;border-left:1px solid #e2e8f0;color:#475569;font-weight:normal;overflow:hidden;text-overflow:ellipsis}
+#ips-xml-widget.ix-compact.ix-has-measure .ix-measure{display:block;align-self:stretch;flex:0 0 90px;max-width:90px;padding:0 6px 0 8px;line-height:26px;border-left:1px solid var(--es-line);color:var(--es-muted);font-weight:normal;overflow:hidden;text-overflow:ellipsis}
 #ips-xml-widget.ix-compact .ix-node{padding-right:0}
-#ips-xml-widget.ix-compact .ix-amount{display:block;align-self:stretch;flex:0 0 96px;max-width:96px;text-align:right;padding:0 10px 0 6px;line-height:26px;border-left:1px solid #e2e8f0;color:#334155;font-weight:normal;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+#ips-xml-widget.ix-compact .ix-amount{display:block;align-self:stretch;flex:0 0 96px;max-width:96px;text-align:right;padding:0 10px 0 6px;line-height:26px;border-left:1px solid var(--es-line);color:var(--es-ink);font-weight:600;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
 #ips-xml-widget.ix-compact .ix-status:not(.ix-error){display:none}
 
 @media(max-width:680px){
  #ips-xml-widget .ix-layout{grid-template-columns:1fr;grid-template-rows:55% 45%;height:700px}
- #ips-xml-widget .ix-left{border-bottom:1px solid #cbd5e1}
+ #ips-xml-widget .ix-left{border-bottom:1px solid var(--es-line)}
  #ips-xml-widget .ix-splitter{display:none}
  #ips-xml-widget.ix-no-attrs .ix-layout{grid-template-rows:1fr}
  #ips-xml-widget .ix-settings-grid{grid-template-columns:1fr}
@@ -207,12 +225,12 @@ var IPS_OBJECT_URL='ips://object/'; // double click on a node opens IPS_OBJECT_U
 
 // ObjectType -> name, short badge text and colour (badge is used when no image URL is set or it fails to load).
 var TYPES={
- '1074':{name:'Сборочная единица',abbr:'СЕ',color:'#2563eb'},
+ '1074':{name:'Сборочная единица',abbr:'СЕ',color:'#006666'},
  '1078':{name:'Комплект',abbr:'К',color:'#7c3aed'},
  '2893':{name:'Комплект ЗИП',abbr:'ЗИП',color:'#9333ea'},
  '2910':{name:'Комплект КМЧ',abbr:'КМЧ',color:'#a21caf'},
  '5120':{name:'Комплект СИЗ',abbr:'СИЗ',color:'#c026d3'},
- '1052':{name:'Деталь',abbr:'Д',color:'#0891b2'},
+ '1052':{name:'Деталь',abbr:'Д',color:'#4d8c8c'},
  '1138':{name:'Прочие изделия',abbr:'П',color:'#d97706'},
  '1128':{name:'Материалы',abbr:'М',color:'#16a34a'},
  '1125':{name:'Материалы',abbr:'М',color:'#16a34a'}
